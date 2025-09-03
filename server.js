@@ -4,12 +4,22 @@ const bodyParser = require("body-parser");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Middleware for JSON
 app.use(bodyParser.json());
+
+// Middleware for plain text / XML
+app.use(bodyParser.text({ type: "*/*" }));
 
 // Test endpoint
 app.post("/test", (req, res) => {
-  console.log("📥 Received JSON:", req.body); // Logs to Render dashboard
-  res.json({ status: "ok", received: req.body });
+  console.log("📥 Raw body received:");
+  console.log(req.body); // Will log XML exactly as sent
+
+  res.json({
+    status: "ok",
+    message: "Received payload",
+    raw: req.body
+  });
 });
 
 // Simple health check
